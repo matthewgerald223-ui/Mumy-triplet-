@@ -37,10 +37,10 @@
 
   <!-- TOP NAVBAR -->
   <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-amber-200/60">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
       <!-- Custom Inline SVG Logo -->
-      <a href="#" class="flex items-center gap-2.5">
-        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <a href="#" class="flex items-center gap-2 min-w-0">
+        <svg class="w-9 h-9 sm:w-10 sm:h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
           <circle cx="32" cy="32" r="30" fill="#3E2723" stroke="#D97706" stroke-width="3"/>
           <path d="M16 36C16 25 23 19 32 19C41 19 48 25 48 36C48 41 44 44 38 44H26C20 44 16 41 16 36Z" fill="#F59E0B"/>
           <path d="M24 27L22 33M32 25V32M40 27L42 33" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round"/>
@@ -48,9 +48,9 @@
           <circle cx="32" cy="11" r="2.8" fill="#FCD34D"/>
           <circle cx="42" cy="14" r="2.2" fill="#FCD34D"/>
         </svg>
-        <div class="leading-tight">
-          <div class="font-serif font-bold text-lg text-cocoa">Mummy Triplet</div>
-          <div class="text-[11px] uppercase tracking-widest text-crust font-semibold">Artisan Bakery</div>
+        <div class="leading-tight truncate">
+          <div class="font-serif font-bold text-base sm:text-lg text-cocoa truncate">Mummy Triplet</div>
+          <div class="text-[10px] sm:text-[11px] uppercase tracking-widest text-crust font-semibold">Artisan Bakery</div>
         </div>
       </a>
 
@@ -64,11 +64,11 @@
       </nav>
 
       <!-- Actions -->
-      <div class="flex items-center gap-2">
-        <button onclick="openAdminModal()" class="text-xs font-semibold px-3 py-2 rounded-full border border-cocoa/20 hover:bg-cocoa hover:text-white transition">
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openAdminModal()" class="text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-full border border-cocoa/20 hover:bg-cocoa hover:text-white transition whitespace-nowrap">
           Staff Tracker
         </button>
-        <button onclick="toggleCart(true)" class="relative bg-cocoa text-white p-2.5 rounded-full hover:bg-crustDark transition">
+        <button onclick="toggleCart(true)" class="relative bg-cocoa text-white p-2 sm:p-2.5 rounded-full hover:bg-crustDark transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
           </svg>
@@ -80,34 +80,43 @@
 
   <!-- HERO SECTION -->
   <section class="relative overflow-hidden bg-cocoa text-cream">
-    <div class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=80"
+         alt="Freshly baked bread"
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-50 md:opacity-45">
+    <div class="absolute inset-0 bg-gradient-to-b from-cocoa/80 via-cocoa/70 to-cocoa/95"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-14 md:py-24 grid md:grid-cols-2 gap-8 items-center">
       <div>
-        <div class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+        <div class="inline-flex items-center gap-2 bg-black/40 backdrop-blur-sm border border-amber-400/30 text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
           <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
           Next hot bread batch in: <span id="batch-timer" class="font-mono font-bold">01:45:12</span>
         </div>
-        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4 drop-shadow">
           Freshly Baked Every Morning, Sweet to the Last Crumb.
         </h1>
-        <p class="text-cream/80 text-sm md:text-base mb-6 max-w-lg">
+        <p class="text-cream/90 text-sm md:text-base mb-6 max-w-lg drop-shadow-sm">
           Soft butter bread, flaky meat pies, crunchy chin-chin, and custom birthday or wedding cakes baked fresh in Idah with love. Order directly on WhatsApp!
         </p>
         <div class="flex flex-wrap gap-3">
           <a href="#menu" class="bg-crust hover:bg-crustDark text-white font-semibold px-6 py-3 rounded-full text-sm transition shadow-lg">
             Order Fresh Now
           </a>
-          <a href="#cake-builder" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-full text-sm border border-white/20 transition">
+          <a href="#cake-builder" class="bg-white/15 backdrop-blur-sm hover:bg-white/25 text-white font-semibold px-6 py-3 rounded-full text-sm border border-white/30 transition">
             Book Custom Cake
           </a>
         </div>
       </div>
-      <div class="relative">
-        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
-             alt="Freshly baked bread"
-             class="rounded-3xl shadow-2xl w-full h-72 md:h-96 object-cover border-4 border-amber-500/30">
-        <div class="absolute bottom-4 left-4 bg-cream text-cocoa px-4 py-2.5 rounded-2xl shadow-lg">
+
+      <div class="hidden md:flex justify-end">
+        <div class="bg-cream/95 text-cocoa p-4 rounded-3xl shadow-2xl border border-amber-300/50 max-w-xs w-full">
+          <img src="https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80"
+               alt="Family Butter Loaf"
+               class="w-full h-44 object-cover rounded-2xl mb-3">
           <div class="text-xs text-cocoaLight font-medium">Customer Favorite</div>
-          <div class="font-bold text-sm">Family Butter Loaf — <span class="text-crust">₦1,500</span></div>
+          <div class="flex items-center justify-between mt-1">
+            <span class="font-bold text-base">Family Butter Loaf</span>
+            <span class="bg-crust text-white text-xs font-bold px-2.5 py-1 rounded-full">₦1,500</span>
+          </div>
         </div>
       </div>
     </div>
@@ -120,19 +129,16 @@
         <span class="text-crust font-semibold text-xs uppercase tracking-widest">Our Menu</span>
         <h2 class="text-3xl font-bold mt-1">Fresh From the Oven</h2>
       </div>
-      <!-- Filter Tabs -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
-        <button onclick="filterMenu('all')" class="tab-btn bg-cocoa text-white px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">All Items</button>
-        <button onclick="filterMenu('bread')" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Bread</button>
-        <button onclick="filterMenu('pastries')" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Pastries & Snacks</button>
-        <button onclick="filterMenu('cakes')" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Cakes</button>
-        <button onclick="filterMenu('combos')" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Combo Boxes</button>
+        <button onclick="filterMenu('all', this)" class="tab-btn bg-cocoa text-white px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">All Items</button>
+        <button onclick="filterMenu('bread', this)" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Bread</button>
+        <button onclick="filterMenu('pastries', this)" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Pastries & Snacks</button>
+        <button onclick="filterMenu('cakes', this)" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Cakes</button>
+        <button onclick="filterMenu('combos', this)" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Combo Boxes</button>
       </div>
     </div>
 
-    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Populated by JS -->
-    </div>
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </section>
 
   <!-- CUSTOM CAKE BUILDER SECTION -->
@@ -249,17 +255,17 @@
       <div>
         <div class="font-bold text-cocoa mb-2">Visit / Contact</div>
         <p class="text-cocoaLight">Idah, Kogi State, Nigeria</p>
-        <p class="text-cocoaLight mt-1">Phone / WhatsApp: <strong id="display-phone">+234 800 000 0000</strong></p>
+        <p class="text-cocoaLight mt-1">Phone / WhatsApp: <strong>07072521896</strong></p>
       </div>
     </div>
     <div class="text-center text-xs text-cocoaLight mt-8 border-t border-amber-200/60 pt-6">
-      © 2026 Mummy Triplet Bakery. Built fresh for mobile & desktop.
+      © 2026 Mummy Triplet Bakery. All rights reserved.
     </div>
   </footer>
 
   <!-- STICKY MOBILE BOTTOM BAR -->
   <div class="fixed bottom-0 inset-x-0 bg-white border-t border-amber-200 p-3 flex gap-2 md:hidden z-40 shadow-2xl">
-    <a href="https://wa.me/2348000000000?text=Hello%20Mummy%20Triplet%20Bakery!%20I%20want%20to%20place%20an%20order."
+    <a href="https://wa.me/2347072521896?text=Hello%20Mummy%20Triplet%20Bakery!%20I%20want%20to%20place%20an%20order."
        target="_blank"
        class="flex-1 bg-green-600 text-white text-center font-semibold py-2.5 rounded-xl text-sm">
       WhatsApp Order
@@ -301,7 +307,6 @@
         <button onclick="closeAdminModal()" class="text-white/80 hover:text-white font-bold text-xl">✕</button>
       </div>
 
-      <!-- PIN Gate -->
       <div id="admin-pin-screen" class="p-8 text-center">
         <p class="text-sm mb-3 font-medium">Enter Staff PIN to open tracker:</p>
         <input id="admin-pin-input" type="password" maxlength="4" placeholder="1234"
@@ -310,9 +315,7 @@
         <button onclick="verifyAdminPin()" class="bg-crust text-white px-6 py-2 rounded-xl font-semibold text-sm">Unlock</button>
       </div>
 
-      <!-- Dashboard Content -->
       <div id="admin-dashboard" class="hidden p-5 space-y-6">
-        <!-- Summary Cards -->
         <div class="grid grid-cols-3 gap-3 text-center">
           <div class="bg-white p-3 rounded-2xl border border-amber-200">
             <div class="text-xs text-cocoaLight">Total Sales</div>
@@ -328,7 +331,6 @@
           </div>
         </div>
 
-        <!-- Quick Tap Sales POS -->
         <div>
           <h4 class="font-bold text-sm mb-2">Quick Tap — Record Sale</h4>
           <div class="flex flex-wrap gap-2">
@@ -339,7 +341,6 @@
           </div>
         </div>
 
-        <!-- Ingredient Consumption Tracker -->
         <div class="bg-white p-4 rounded-2xl border border-amber-200">
           <h4 class="font-bold text-sm mb-3">Log Ingredient Used / Consumed</h4>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -350,7 +351,6 @@
           </div>
         </div>
 
-        <!-- Recent Logs -->
         <div class="grid md:grid-cols-2 gap-4">
           <div class="bg-white p-4 rounded-2xl border border-amber-200">
             <h4 class="font-bold text-xs uppercase tracking-wider text-cocoaLight mb-2">Recent Sales</h4>
@@ -368,7 +368,7 @@
   </div>
 
   <script>
-    const BAKERY_PHONE = "2348000000000"; // Replace with Mummy Triplet's real WhatsApp number
+    const BAKERY_PHONE = "2347072521896";
 
     const menuItems = [
       { id: 1, name: "Family Butter Loaf", category: "bread", price: 1500, tag: "Bestseller", img: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80" },
@@ -405,13 +405,15 @@
       `).join('');
     }
 
-    function filterMenu(category) {
+    function filterMenu(category, el) {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('bg-cocoa', 'text-white');
         btn.classList.add('bg-white', 'text-cocoa');
       });
-      event.target.classList.add('bg-cocoa', 'text-white');
-      event.target.classList.remove('bg-white', 'text-cocoa');
+      if (el) {
+        el.classList.add('bg-cocoa', 'text-white');
+        el.classList.remove('bg-white', 'text-cocoa');
+      }
       renderMenu(category);
     }
 
@@ -489,7 +491,6 @@
       window.open(`https://wa.me/${BAKERY_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    // Batch Countdown Timer
     let secondsLeft = 6312;
     setInterval(() => {
       secondsLeft = secondsLeft > 0 ? secondsLeft - 1 : 7200;
@@ -499,7 +500,6 @@
       document.getElementById('batch-timer').innerText = `${h}:${m}:${s}`;
     }, 1000);
 
-    // Admin / Staff Tracker (localStorage)
     let salesData = JSON.parse(localStorage.getItem('mt_sales') || '[]');
     let ingData = JSON.parse(localStorage.getItem('mt_ing') || '[]');
 
