@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mummy Triplet Bakery | Fresh Bread, Pastries & Custom Cakes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF8F0',
+            crust: '#D97706',
+            crustDark: '#B45309',
+            cocoa: '#3E2723',
+            cocoaLight: '#5D4037',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FFF8F0; color: #3E2723; }
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-24 md:pb-0">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur border-b border-amber-200/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Custom Inline SVG Logo -->
+      <a href="#" class="flex items-center gap-2.5">
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="30" fill="#3E2723" stroke="#D97706" stroke-width="3"/>
+          <path d="M16 36C16 25 23 19 32 19C41 19 48 25 48 36C48 41 44 44 38 44H26C20 44 16 41 16 36Z" fill="#F59E0B"/>
+          <path d="M24 27L22 33M32 25V32M40 27L42 33" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="22" cy="14" r="2.2" fill="#FCD34D"/>
+          <circle cx="32" cy="11" r="2.8" fill="#FCD34D"/>
+          <circle cx="42" cy="14" r="2.2" fill="#FCD34D"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-serif font-bold text-lg text-cocoa">Mummy Triplet</div>
+          <div class="text-[11px] uppercase tracking-widest text-crust font-semibold">Artisan Bakery</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#menu" class="hover:text-crust transition">Menu</a>
+        <a href="#cake-builder" class="hover:text-crust transition">Custom Cakes</a>
+        <a href="#delivery" class="hover:text-crust transition">Delivery</a>
+        <a href="#reviews" class="hover:text-crust transition">Reviews</a>
+        <a href="#location" class="hover:text-crust transition">Location</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button onclick="openAdminModal()" class="text-xs font-semibold px-3 py-2 rounded-full border border-cocoa/20 hover:bg-cocoa hover:text-white transition">
+          Staff Tracker
+        </button>
+        <button onclick="toggleCart(true)" class="relative bg-cocoa text-white p-2.5 rounded-full hover:bg-crustDark transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-crust text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden bg-cocoa text-cream">
+    <div class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-amber-500/20 text-amber-300 text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          Next hot bread batch in: <span id="batch-timer" class="font-mono font-bold">01:45:12</span>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-4">
+          Freshly Baked Every Morning, Sweet to the Last Crumb.
+        </h1>
+        <p class="text-cream/80 text-sm md:text-base mb-6 max-w-lg">
+          Soft butter bread, flaky meat pies, crunchy chin-chin, and custom birthday or wedding cakes baked fresh in Idah with love. Order directly on WhatsApp!
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#menu" class="bg-crust hover:bg-crustDark text-white font-semibold px-6 py-3 rounded-full text-sm transition shadow-lg">
+            Order Fresh Now
+          </a>
+          <a href="#cake-builder" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-full text-sm border border-white/20 transition">
+            Book Custom Cake
+          </a>
+        </div>
+      </div>
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
+             alt="Freshly baked bread"
+             class="rounded-3xl shadow-2xl w-full h-72 md:h-96 object-cover border-4 border-amber-500/30">
+        <div class="absolute bottom-4 left-4 bg-cream text-cocoa px-4 py-2.5 rounded-2xl shadow-lg">
+          <div class="text-xs text-cocoaLight font-medium">Customer Favorite</div>
+          <div class="font-bold text-sm">Family Butter Loaf — <span class="text-crust">₦1,500</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-crust font-semibold text-xs uppercase tracking-widest">Our Menu</span>
+        <h2 class="text-3xl font-bold mt-1">Fresh From the Oven</h2>
+      </div>
+      <!-- Filter Tabs -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+        <button onclick="filterMenu('all')" class="tab-btn bg-cocoa text-white px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">All Items</button>
+        <button onclick="filterMenu('bread')" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Bread</button>
+        <button onclick="filterMenu('pastries')" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Pastries & Snacks</button>
+        <button onclick="filterMenu('cakes')" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Cakes</button>
+        <button onclick="filterMenu('combos')" class="tab-btn bg-white text-cocoa border border-amber-200 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap">Combo Boxes</button>
+      </div>
+    </div>
+
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- CUSTOM CAKE BUILDER SECTION -->
+  <section id="cake-builder" class="bg-amber-50 border-y border-amber-200/70 py-14">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <span class="text-crust font-semibold text-xs uppercase tracking-widest">Special Occasions</span>
+        <h2 class="text-3xl font-bold mt-1">Custom Cake Order Builder</h2>
+        <p class="text-sm text-cocoaLight mt-2">Pick your cake style and send your exact order straight to our WhatsApp.</p>
+      </div>
+
+      <form onsubmit="sendCakeOrder(event)" class="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-amber-200 grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1">Occasion</label>
+          <select id="cake-occasion" class="w-full border border-amber-200 rounded-xl px-3 py-2.5 text-sm bg-cream/40">
+            <option>Birthday Cake</option>
+            <option>Wedding / Traditional</option>
+            <option>Anniversary</option>
+            <option>Naming Ceremony / Baby Shower</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Size / Layers</label>
+          <select id="cake-size" class="w-full border border-amber-200 rounded-xl px-3 py-2.5 text-sm bg-cream/40">
+            <option>6 Inches Single Layer (from ₦12,000)</option>
+            <option>8 Inches Double Layer (from ₦25,000)</option>
+            <option>10 Inches Triple Layer (from ₦45,000)</option>
+            <option>2-Tier Wedding Cake (Custom Quote)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Flavor</label>
+          <select id="cake-flavor" class="w-full border border-amber-200 rounded-xl px-3 py-2.5 text-sm bg-cream/40">
+            <option>Vanilla & Buttercream</option>
+            <option>Rich Chocolate Fudge</option>
+            <option>Red Velvet</option>
+            <option>Fruit / Coconut Cake</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">Pickup / Delivery Date</label>
+          <input type="date" id="cake-date" required class="w-full border border-amber-200 rounded-xl px-3 py-2.5 text-sm bg-cream/40">
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-semibold mb-1">Message on Cake / Design Notes</label>
+          <textarea id="cake-notes" rows="2" placeholder="e.g. Happy Birthday Ada, gold & white theme..." class="w-full border border-amber-200 rounded-xl px-3 py-2.5 text-sm bg-cream/40"></textarea>
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl text-sm transition">
+            Send Custom Cake Quote on WhatsApp
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- DELIVERY & ORDERING INFO -->
+  <section id="delivery" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-amber-200 shadow-sm">
+        <div class="text-crust font-bold text-lg mb-2">Same-Day Pickup</div>
+        <p class="text-sm text-cocoaLight">Order before <strong>4:00 PM</strong> for hot evening batch pickup at our bakery counter.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-amber-200 shadow-sm">
+        <div class="text-crust font-bold text-lg mb-2">Local Delivery</div>
+        <p class="text-sm text-cocoaLight">Fast dispatch around Idah town & nearby areas. Delivery fee starts from <strong>₦500</strong>.</p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-amber-200 shadow-sm">
+        <div class="text-crust font-bold text-lg mb-2">Easy Payment</div>
+        <p class="text-sm text-cocoaLight">Pay via <strong>Bank Transfer</strong>, POS, or Cash on pickup. Custom cakes require 50% deposit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS SECTION -->
+  <section id="reviews" class="bg-cocoa text-cream py-14">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-8">
+        <span class="text-amber-400 font-semibold text-xs uppercase tracking-widest">Happy Customers</span>
+        <h2 class="text-3xl font-bold mt-1">What People Are Saying</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="bg-white/10 p-5 rounded-2xl border border-white/10">
+          <div class="text-amber-400 mb-2">★★★★★</div>
+          <p class="text-sm text-cream/90 mb-3">"Their butter bread is always soft even the next morning. My kids refuse any other bakery!"</p>
+          <div class="text-xs font-semibold text-amber-300">— Chidinma O.</div>
+        </div>
+        <div class="bg-white/10 p-5 rounded-2xl border border-white/10">
+          <div class="text-amber-400 mb-2">★★★★★</div>
+          <p class="text-sm text-cream/90 mb-3">"Ordered a 2-layer red velvet cake for my sister’s birthday. Came out super neat and on time."</p>
+          <div class="text-xs font-semibold text-amber-300">— Ibrahim M.</div>
+        </div>
+        <div class="bg-white/10 p-5 rounded-2xl border border-white/10">
+          <div class="text-amber-400 mb-2">★★★★★</div>
+          <p class="text-sm text-cream/90 mb-3">"The meat pie actually has real meat inside! Best evening snack spot around."</p>
+          <div class="text-xs font-semibold text-amber-300">— Blessing A.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION & FOOTER -->
+  <footer id="location" class="bg-cream border-t border-amber-200 py-12">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-sm">
+      <div>
+        <div class="font-serif font-bold text-xl text-cocoa mb-2">Mummy Triplet Bakery</div>
+        <p class="text-cocoaLight">Freshly baked bread, flaky pastries, and custom cakes made daily.</p>
+      </div>
+      <div>
+        <div class="font-bold text-cocoa mb-2">Opening Hours</div>
+        <p class="text-cocoaLight">Mon – Sat: 7:00 AM – 8:00 PM</p>
+        <p class="text-cocoaLight">Sunday: 12:00 PM – 7:00 PM</p>
+      </div>
+      <div>
+        <div class="font-bold text-cocoa mb-2">Visit / Contact</div>
+        <p class="text-cocoaLight">Idah, Kogi State, Nigeria</p>
+        <p class="text-cocoaLight mt-1">Phone / WhatsApp: <strong id="display-phone">+234 800 000 0000</strong></p>
+      </div>
+    </div>
+    <div class="text-center text-xs text-cocoaLight mt-8 border-t border-amber-200/60 pt-6">
+      © 2026 Mummy Triplet Bakery. Built fresh for mobile & desktop.
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE BOTTOM BAR -->
+  <div class="fixed bottom-0 inset-x-0 bg-white border-t border-amber-200 p-3 flex gap-2 md:hidden z-40 shadow-2xl">
+    <a href="https://wa.me/2348000000000?text=Hello%20Mummy%20Triplet%20Bakery!%20I%20want%20to%20place%20an%20order."
+       target="_blank"
+       class="flex-1 bg-green-600 text-white text-center font-semibold py-2.5 rounded-xl text-sm">
+      WhatsApp Order
+    </a>
+    <button onclick="toggleCart(true)" class="flex-1 bg-cocoa text-white font-semibold py-2.5 rounded-xl text-sm">
+      Cart (<span id="mobile-cart-count">0</span>)
+    </button>
+  </div>
+
+  <!-- SLIDE-OVER CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-cream flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-amber-200 flex items-center justify-between">
+        <h3 class="font-bold text-lg">Your Order Cart</h3>
+        <button onclick="toggleCart(false)" class="text-cocoaLight hover:text-cocoa font-bold text-xl">✕</button>
+      </div>
+      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div class="p-4 border-t border-amber-200 bg-white">
+        <div class="flex justify-between font-bold text-lg mb-3">
+          <span>Total</span>
+          <span id="cart-total">₦0</span>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl text-sm">
+          Send Order via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN / STAFF TRACKER MODAL (PIN: 1234) -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60 p-4">
+    <div class="max-w-3xl mx-auto bg-cream rounded-3xl shadow-2xl border border-amber-200 overflow-hidden my-6">
+      <div class="bg-cocoa text-white p-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-lg">Mummy Triplet — Staff Sales & Stock Tracker</h3>
+          <p class="text-xs text-amber-300">Saved automatically on this phone (Demo PIN: 1234)</p>
+        </div>
+        <button onclick="closeAdminModal()" class="text-white/80 hover:text-white font-bold text-xl">✕</button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="admin-pin-screen" class="p-8 text-center">
+        <p class="text-sm mb-3 font-medium">Enter Staff PIN to open tracker:</p>
+        <input id="admin-pin-input" type="password" maxlength="4" placeholder="1234"
+               class="border border-amber-300 rounded-xl px-4 py-2 text-center text-lg tracking-widest w-36 mb-3">
+        <br>
+        <button onclick="verifyAdminPin()" class="bg-crust text-white px-6 py-2 rounded-xl font-semibold text-sm">Unlock</button>
+      </div>
+
+      <!-- Dashboard Content -->
+      <div id="admin-dashboard" class="hidden p-5 space-y-6">
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-white p-3 rounded-2xl border border-amber-200">
+            <div class="text-xs text-cocoaLight">Total Sales</div>
+            <div id="stat-sales" class="font-bold text-lg text-green-700">₦0</div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-amber-200">
+            <div class="text-xs text-cocoaLight">Cost Used</div>
+            <div id="stat-cost" class="font-bold text-lg text-red-600">₦0</div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-amber-200">
+            <div class="text-xs text-cocoaLight">Est. Profit</div>
+            <div id="stat-profit" class="font-bold text-lg text-crust">₦0</div>
+          </div>
+        </div>
+
+        <!-- Quick Tap Sales POS -->
+        <div>
+          <h4 class="font-bold text-sm mb-2">Quick Tap — Record Sale</h4>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="recordQuickSale('Family Loaf', 1500)" class="bg-green-100 hover:bg-green-200 text-green-900 px-3 py-2 rounded-xl text-xs font-semibold">+ Family Loaf (₦1,500)</button>
+            <button onclick="recordQuickSale('Meat Pie', 800)" class="bg-green-100 hover:bg-green-200 text-green-900 px-3 py-2 rounded-xl text-xs font-semibold">+ Meat Pie (₦800)</button>
+            <button onclick="recordQuickSale('Doughnut Box', 2500)" class="bg-green-100 hover:bg-green-200 text-green-900 px-3 py-2 rounded-xl text-xs font-semibold">+ Doughnuts (₦2,500)</button>
+            <button onclick="recordQuickSale('Chin-Chin Jar', 2000)" class="bg-green-100 hover:bg-green-200 text-green-900 px-3 py-2 rounded-xl text-xs font-semibold">+ Chin-Chin (₦2,000)</button>
+          </div>
+        </div>
+
+        <!-- Ingredient Consumption Tracker -->
+        <div class="bg-white p-4 rounded-2xl border border-amber-200">
+          <h4 class="font-bold text-sm mb-3">Log Ingredient Used / Consumed</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <input id="ing-name" placeholder="e.g. Flour (5kg)" class="border border-amber-200 rounded-lg px-2.5 py-2 text-xs">
+            <input id="ing-qty" type="number" placeholder="Qty" class="border border-amber-200 rounded-lg px-2.5 py-2 text-xs">
+            <input id="ing-cost" type="number" placeholder="Cost (₦)" class="border border-amber-200 rounded-lg px-2.5 py-2 text-xs">
+            <button onclick="logIngredient()" class="bg-cocoa text-white rounded-lg text-xs font-semibold py-2">Save Used</button>
+          </div>
+        </div>
+
+        <!-- Recent Logs -->
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-amber-200">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-cocoaLight mb-2">Recent Sales</h4>
+            <ul id="sales-log" class="space-y-1.5 text-xs max-h-40 overflow-y-auto"></ul>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-amber-200">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-cocoaLight mb-2">Ingredients Consumed</h4>
+            <ul id="ing-log" class="space-y-1.5 text-xs max-h-40 overflow-y-auto"></ul>
+          </div>
+        </div>
+
+        <button onclick="clearTrackerData()" class="text-xs text-red-600 underline">Reset Today’s Demo Data</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BAKERY_PHONE = "2348000000000"; // Replace with Mummy Triplet's real WhatsApp number
+
+    const menuItems = [
+      { id: 1, name: "Family Butter Loaf", category: "bread", price: 1500, tag: "Bestseller", img: "https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, name: "Coconut Sweet Bread", category: "bread", price: 1800, tag: "Fresh", img: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "Flaky Beef Meat Pie", category: "pastries", price: 800, tag: "Hot", img: "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, name: "Glazed Doughnut Box (6)", category: "pastries", price: 2500, tag: "Snack", img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" },
+      { id: 5, name: "Red Velvet Cake (8\")", category: "cakes", price: 25000, tag: "Custom", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
+      { id: 6, name: "Family Combo Box", category: "combos", price: 6500, tag: "Save ₦800", img: "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    let cart = [];
+
+    function formatNaira(num) {
+      return "₦" + Number(num).toLocaleString();
+    }
+
+    function renderMenu(filter = 'all') {
+      const grid = document.getElementById('menu-grid');
+      const items = filter === 'all' ? menuItems : menuItems.filter(i => i.category === filter);
+      grid.innerHTML = items.map(item => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-amber-200/80 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="relative">
+            <img src="${item.img}" alt="${item.name}" class="w-full h-48 object-cover">
+            <span class="absolute top-3 left-3 bg-cocoa/85 text-amber-300 text-[10px] font-bold uppercase px-2.5 py-1 rounded-full">${item.tag}</span>
+            <span class="absolute bottom-3 right-3 bg-crust text-white font-bold text-sm px-3 py-1 rounded-full shadow">${formatNaira(item.price)}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <h3 class="font-bold text-base text-cocoa mb-3">${item.name}</h3>
+            <button onclick="addToCart(${item.id})" class="w-full bg-cream hover:bg-cocoa hover:text-white text-cocoa border border-amber-300 font-semibold py-2 rounded-xl text-xs transition">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterMenu(category) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-cocoa', 'text-white');
+        btn.classList.add('bg-white', 'text-cocoa');
+      });
+      event.target.classList.add('bg-cocoa', 'text-white');
+      event.target.classList.remove('bg-white', 'text-cocoa');
+      renderMenu(category);
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(i => i.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...item, qty: 1 });
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById('cart-badge').innerText = count;
+      document.getElementById('mobile-cart-count').innerText = count;
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-sm text-cocoaLight py-10">Your cart is empty.</p>`;
+        document.getElementById('cart-total').innerText = "₦0";
+        return;
+      }
+
+      container.innerHTML = cart.map(i => `
+        <div class="bg-white p-3 rounded-2xl border border-amber-200 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-sm">${i.name}</div>
+            <div class="text-xs text-crust font-semibold">${formatNaira(i.price)} × ${i.qty}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty(${i.id}, -1)" class="w-6 h-6 rounded-full bg-amber-100 font-bold text-xs">-</button>
+            <button onclick="changeQty(${i.id}, 1)" class="w-6 h-6 rounded-full bg-amber-100 font-bold text-xs">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      document.getElementById('cart-total').innerText = formatNaira(total);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx > -1) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function toggleCart(show) {
+      document.getElementById('cart-drawer').classList.toggle('hidden', !show);
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert("Add at least one item first!");
+      let msg = "Hello Mummy Triplet Bakery! I want to order:\n";
+      let total = 0;
+      cart.forEach(i => {
+        const sub = i.price * i.qty;
+        total += sub;
+        msg += `• ${i.qty}x ${i.name} (${formatNaira(sub)})\n`;
+      });
+      msg += `\nTotal: ${formatNaira(total)}`;
+      window.open(`https://wa.me/${BAKERY_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function sendCakeOrder(e) {
+      e.preventDefault();
+      const occ = document.getElementById('cake-occasion').value;
+      const size = document.getElementById('cake-size').value;
+      const flavor = document.getElementById('cake-flavor').value;
+      const date = document.getElementById('cake-date').value;
+      const notes = document.getElementById('cake-notes').value;
+      const msg = `Hello Mummy Triplet Bakery! Custom Cake Quote:\n• Occasion: ${occ}\n• Size: ${size}\n• Flavor: ${flavor}\n• Date: ${date}\n• Notes: ${notes || 'None'}`;
+      window.open(`https://wa.me/${BAKERY_PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Batch Countdown Timer
+    let secondsLeft = 6312;
+    setInterval(() => {
+      secondsLeft = secondsLeft > 0 ? secondsLeft - 1 : 7200;
+      const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
+      const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('batch-timer').innerText = `${h}:${m}:${s}`;
+    }, 1000);
+
+    // Admin / Staff Tracker (localStorage)
+    let salesData = JSON.parse(localStorage.getItem('mt_sales') || '[]');
+    let ingData = JSON.parse(localStorage.getItem('mt_ing') || '[]');
+
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+    }
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+    function verifyAdminPin() {
+      if (document.getElementById('admin-pin-input').value === '1234') {
+        document.getElementById('admin-pin-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        renderTracker();
+      } else {
+        alert("Wrong PIN! Use 1234 for demo.");
+      }
+    }
+    function recordQuickSale(item, price) {
+      salesData.unshift({ item, price, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      localStorage.setItem('mt_sales', JSON.stringify(salesData));
+      renderTracker();
+    }
+    function logIngredient() {
+      const name = document.getElementById('ing-name').value.trim();
+      const qty = document.getElementById('ing-qty').value || 1;
+      const cost = Number(document.getElementById('ing-cost').value || 0);
+      if (!name || cost <= 0) return alert("Enter ingredient name and cost.");
+      ingData.unshift({ name, qty, cost, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      localStorage.setItem('mt_ing', JSON.stringify(ingData));
+      document.getElementById('ing-name').value = '';
+      document.getElementById('ing-qty').value = '';
+      document.getElementById('ing-cost').value = '';
+      renderTracker();
+    }
+    function renderTracker() {
+      const totalSales = salesData.reduce((s, x) => s + x.price, 0);
+      const totalCost = ingData.reduce((s, x) => s + x.cost, 0);
+      document.getElementById('stat-sales').innerText = formatNaira(totalSales);
+      document.getElementById('stat-cost').innerText = formatNaira(totalCost);
+      document.getElementById('stat-profit').innerText = formatNaira(totalSales - totalCost);
+
+      document.getElementById('sales-log').innerHTML = salesData.length
+        ? salesData.map(s => `<li class="flex justify-between border-b border-amber-100 pb-1"><span>${s.item} (${s.time})</span><strong class="text-green-700">${formatNaira(s.price)}</strong></li>`).join('')
+        : '<li class="text-cocoaLight">No sales recorded yet.</li>';
+
+      document.getElementById('ing-log').innerHTML = ingData.length
+        ? ingData.map(i => `<li class="flex justify-between border-b border-amber-100 pb-1"><span>${i.name} ×${i.qty}</span><strong class="text-red-600">${formatNaira(i.cost)}</strong></li>`).join('')
+        : '<li class="text-cocoaLight">No ingredients logged yet.</li>';
+    }
+    function clearTrackerData() {
+      if (confirm("Clear all demo sales & stock logs?")) {
+        salesData = []; ingData = [];
+        localStorage.removeItem('mt_sales');
+        localStorage.removeItem('mt_ing');
+        renderTracker();
+      }
+    }
+
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
