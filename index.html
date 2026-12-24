@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mummy Triplet Artisan Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #140903;
+      --bg-2: #241008;
+      --card: #30180D;
+      --gold: #F5A900;
+      --gold-light: #FFC247;
+      --cream: #FFF3DF;
+      --white: #FFFFFF;
+      --muted: #D8C3A5;
+      --border: rgba(245, 169, 0, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--cream);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: 76px;
+    }
+    @media (min-width: 1024px) { body { padding-bottom: 0; } }
+    h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+    .gold-text { color: var(--gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #140903;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .btn-gold:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .btn-outline {
+      background: var(--card);
+      color: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: var(--bg-2); }
+
+    /* A. TOP NAVIGATION */
+    header.nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(20, 9, 3, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 72px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; color: var(--white); line-height: 1.1; }
+    .brand-sub { font-size: 10px; letter-spacing: .16em; color: var(--gold); font-weight: 700; text-transform: uppercase; }
+    .nav-links { display: none; align-items: center; gap: 20px; font-size: .9rem; position: relative; }
+    .nav-links a:hover, .dropdown-btn:hover { color: var(--gold-light); }
+    .dropdown { position: relative; }
+    .dropdown-btn { background: none; border: none; color: var(--cream); font-size: .9rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .dropdown-menu {
+      display: none; position: absolute; top: 100%; left: 0; min-width: 190px;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px; margin-top: 8px; box-shadow: 0 14px 30px rgba(0,0,0,.5);
+    }
+    .dropdown.open .dropdown-menu { display: block; }
+    .dropdown-menu a { display: block; padding: 8px 12px; border-radius: 8px; font-size: .85rem; }
+    .dropdown-menu a:hover { background: var(--card); color: var(--gold-light); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      position: relative; width: 38px; height: 38px; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--border); color: var(--cream);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .cart-badge {
+      position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px;
+      border-radius: 999px; background: var(--gold); color: #140903;
+      font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    }
+    .nav-order-desktop { display: none; }
+    .hamburger { display: inline-flex; }
+    @media (min-width: 1024px) {
+      .nav-links { display: flex; }
+      .nav-order-desktop { display: inline-flex; }
+      .hamburger { display: none; }
+    }
+
+    .search-bar {
+      display: none; padding: 10px 0 14px; border-top: 1px solid rgba(245,169,0,.15);
+    }
+    .search-bar.open { display: block; }
+    .search-bar input {
+      width: 100%; background: var(--bg-2); border: 1px solid var(--border);
+      color: var(--white); border-radius: 999px; padding: 10px 16px; font-size: .9rem;
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 70;
+    }
+    .drawer-backdrop.open { display: block; }
+    .mobile-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: min(82vw, 320px);
+      background: var(--bg-2); border-right: 1px solid var(--border); z-index: 80;
+      transform: translateX(-100%); transition: transform .25s ease; padding: 20px;
+      display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-drawer a, .mobile-drawer button.m-link {
+      padding: 10px 12px; border-radius: 10px; background: var(--card);
+      border: 1px solid rgba(245,169,0,.16); text-align: left; color: var(--cream); font-size: .95rem;
+    }
+
+    /* B. HERO */
+    .hero {
+      padding: 36px 0 44px;
+      background: radial-gradient(circle at 80% 25%, rgba(245,169,0,.16), transparent 48%),
+                  linear-gradient(180deg, #140903 0%, #1c0c05 100%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+    @media (min-width: 1024px) {
+      .hero { padding: 56px 0 64px; }
+      .hero-grid { grid-template-columns: 1.15fr .85fr; gap: 40px; }
+    }
+    .status-pill {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: .78rem; color: var(--gold-light); margin-bottom: 14px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+    .hero h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.08; color: var(--white); margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: .98rem; max-width: 560px; margin-bottom: 18px; }
+    .countdown-box {
+      display: inline-flex; align-items: center; gap: 8px; font-size: .84rem;
+      background: rgba(245,169,0,.12); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 12px; margin-bottom: 20px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .trust-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .trust-grid { grid-template-columns: repeat(4, 1fr); } }
+    .trust-item {
+      background: var(--card); border: 1px solid rgba(245,169,0,.22);
+      border-radius: 14px; padding: 10px 12px; font-size: .78rem; font-weight: 600;
+    }
+    .hero-media {
+      position: relative; border-radius: 26px; overflow: hidden;
+      border: 2px solid var(--border); box-shadow: 0 24px 60px rgba(0,0,0,.65);
+    }
+    .hero-media img { width: 100%; height: 320px; object-fit: cover; }
+    @media (min-width: 1024px) { .hero-media img { height: 470px; } }
+
+    /* SECTIONS */
+    section.block { padding: 54px 0; border-bottom: 1px solid rgba(245,169,0,.14); }
+    .section-title { text-align: center; font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--white); margin-bottom: 8px; }
+    .section-sub { text-align: center; color: var(--muted); font-size: .9rem; margin-bottom: 28px; }
+
+    /* C. DELICIOUS TREATS */
+    .treats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 1024px) { .treats-grid { grid-template-columns: repeat(6, 1fr); } }
+    .treat-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; cursor: pointer; transition: transform .25s ease, border-color .25s ease;
+    }
+    .treat-card:hover { transform: translateY(-4px); border-color: var(--gold-light); }
+    .treat-card img { width: 100%; height: 135px; object-fit: cover; transition: transform .35s ease; }
+    .treat-card:hover img { transform: scale(1.06); }
+    .treat-body { padding: 12px; text-align: center; }
+    .treat-body h3 { font-size: .98rem; color: var(--white); margin-bottom: 2px; }
+    .treat-body p { font-size: .75rem; color: var(--muted); }
+
+    /* D. POPULAR CAKES & SHOP */
+    .filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+    .chip {
+      background: var(--card); color: var(--cream); border: 1px solid var(--border);
+      padding: 7px 14px; border-radius: 999px; font-size: .8rem; cursor: pointer;
+    }
+    .chip.active { background: var(--gold); color: #140903; font-weight: 700; border-color: var(--gold); }
+    .cakes-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 1024px) { .cakes-grid { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
+    .product-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, border-color .25s ease;
+    }
+    .product-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .product-card img { width: 100%; height: 170px; object-fit: cover; cursor: pointer; }
+    .product-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .product-title { font-size: 1rem; color: var(--white); cursor: pointer; }
+    .product-price { color: var(--gold-light); font-weight: 800; font-size: 1rem; }
+    .placeholder-tag { font-size: .68rem; color: var(--muted); }
+    .product-desc { font-size: .76rem; color: var(--muted); flex: 1; }
+    .card-actions { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 6px; }
+    .card-actions button { padding: 8px 10px; font-size: .76rem; border-radius: 10px; }
+
+    /* E & F. ABOUT + TESTIMONIALS SPLIT */
+    .split-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    @media (min-width: 1024px) { .split-grid { grid-template-columns: 1.15fr .85fr; } }
+    .about-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; display: grid; grid-template-columns: 1fr;
+    }
+    @media (min-width: 640px) { .about-card { grid-template-columns: 1fr 1fr; } }
+    .about-copy { padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+    .about-card img { width: 100%; height: 100%; min-height: 250px; object-fit: cover; }
+
+    .review-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .review-top { display: flex; align-items: center; gap: 12px; }
+    .review-top img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .review-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* BOOKING & EXPERIENCE TABS */
+    .tabs-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .form-grid.two { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: .78rem; color: var(--gold-light); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: var(--bg-2); border: 1px solid var(--border);
+      color: var(--white); border-radius: 12px; padding: 10px 12px; font-size: .9rem;
+    }
+
+    /* G. NEWSLETTER */
+    .newsletter {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 24px;
+      padding: 24px; display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center;
+    }
+    @media (min-width: 1024px) { .newsletter { grid-template-columns: 1fr 1.2fr auto; } }
+    .newsletter-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .newsletter-form input {
+      flex: 1 1 220px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--white); border-radius: 999px; padding: 11px 16px;
+    }
+    .socials { display: flex; gap: 10px; flex-wrap: wrap; }
+    .socials a {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--card);
+      border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center;
+      font-size: .8rem; font-weight: 700;
+    }
+
+    /* H. FOOTER */
+    footer { padding: 40px 0 28px; background: #0d0602; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 24px; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }
+    .footer-bottom {
+      border-top: 1px solid rgba(245,169,0,.18); padding-top: 18px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: .8rem; color: var(--muted);
+    }
+
+    /* MODALS / DRAWERS */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.78);
+      z-index: 90; padding: 16px; overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; align-items: center; justify-content: center; }
+    .modal-card {
+      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+      background: var(--bg-2); border: 1px solid var(--gold); border-radius: 24px; padding: 22px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .close-btn {
+      background: var(--card); color: var(--cream); border: 1px solid var(--border);
+      border-radius: 999px; padding: 6px 12px; cursor: pointer;
+    }
+
+    /* STICKY MOBILE BAR */
+    .sticky-mobile {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(20, 9, 3, 0.96); border-top: 1px solid var(--border);
+      padding: 10px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    @media (min-width: 1024px) { .sticky-mobile { display: none; } }
+
+    .toast {
+      position: fixed; bottom: 84px; right: 16px; z-index: 120;
+      background: var(--gold); color: #140903; font-weight: 700; font-size: .85rem;
+      padding: 10px 16px; border-radius: 12px; display: none; box-shadow: 0 10px 25px rgba(0,0,0,.5);
+    }
+    @media (min-width: 1024px) { .toast { bottom: 24px; } }
+    .notice {
+      background: rgba(245,169,0,.1); border: 1px dashed var(--border);
+      border-radius: 14px; padding: 12px 14px; font-size: .82rem; color: var(--gold-light);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+    th, td { border-bottom: 1px solid rgba(245,169,0,.18); padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+
+  <!-- A. TOP NAVIGATION -->
+  <header class="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#home" class="brand">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#30180D" stroke="#F5A900" stroke-width="3"/>
+            <path d="M16 38C16 26 23 20 32 20C41 20 48 26 48 38C48 43 44 46 38 46H26C20 46 16 43 16 38Z" fill="#F5A900"/>
+            <path d="M22 16L26 22L32 14L38 22L42 16" stroke="#FFC247" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="brand-name">Mummy Triplet</div>
+            <div class="brand-sub">Artisan Bakery</div>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#home">Home</a>
+          <div class="dropdown" id="cakesDropdown">
+            <button class="dropdown-btn" onclick="toggleDropdown(event)">Our Cakes ▾</button>
+            <div class="dropdown-menu">
+              <a href="#popular-cakes" onclick="filterCatalog('Chocolate')">Chocolate Drip Cake</a>
+              <a href="#popular-cakes" onclick="filterCatalog('Vanilla')">Vanilla Delight Cake</a>
+              <a href="#popular-cakes" onclick="filterCatalog('Red Velvet')">Red Velvet Cake</a>
+              <a href="#popular-cakes" onclick="filterCatalog('Fruit')">Fruit Cake</a>
+              <a href="#booking-hub">Custom Cake Booking</a>
+            </div>
+          </div>
+          <a href="#about">About</a>
+          <a href="#treats">Gallery</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#footer">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" onclick="toggleSearch()" aria-label="Search products">🔍</button>
+          <button class="icon-btn" onclick="openModal('cartModal')" aria-label="Open shopping cart">
+            🛒<span class="cart-badge" id="navCartCount">0</span>
+          </button>
+          <button class="btn-outline" style="padding:8px 12px;font-size:.78rem" onclick="openModal('staffModal')">Staff Tracker</button>
+          <a href="#popular-cakes" class="btn-gold nav-order-desktop" style="padding:9px 16px;font-size:.82rem">Order Now →</a>
+          <button class="icon-btn hamburger" onclick="toggleMobileMenu(true)" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+
+      <div class="search-bar" id="searchBar">
+        <input type="search" id="searchInput" placeholder="Search cakes, bread, meat pies, chin-chin..." oninput="renderProducts()" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleMobileMenu(false)"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <strong class="font-serif gold-text">Mummy Triplet</strong>
+      <button class="close-btn" onclick="toggleMobileMenu(false)">✕</button>
+    </div>
+    <a href="#home" onclick="toggleMobileMenu(false)">Home</a>
+    <a href="#treats" onclick="toggleMobileMenu(false)">Our Delicious Treats</a>
+    <a href="#popular-cakes" onclick="toggleMobileMenu(false)">Our Popular Cakes</a>
+    <a href="#booking-hub" onclick="toggleMobileMenu(false)">Custom Cake Booking</a>
+    <a href="#about" onclick="toggleMobileMenu(false)">About</a>
+    <a href="#testimonials" onclick="toggleMobileMenu(false)">Testimonials</a>
+    <a href="#footer" onclick="toggleMobileMenu(false)">Contact</a>
+    <button class="m-link" onclick="toggleMobileMenu(false); openModal('staffModal')">Staff Tracker</button>
+    <button class="m-link" onclick="toggleMobileMenu(false); openModal('adminModal')">Admin Portal (Backend Required)</button>
+  </aside>
+
+  <!-- B. HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="dot"></span>
+          <strong>Open for Orders</strong> • <span>8AM – 8PM Daily</span>
+        </div>
+        <h1>Freshly Baked <span class="gold-text">Every Morning,</span> Sweet to the Last Crumb.</h1>
+        <p>Soft butter bread, flaky meat pies, crunchy chin-chin, and custom birthday or wedding cakes baked fresh in Idah with love. Order directly on WhatsApp!</p>
+        <div class="countdown-box">
+          <span>Next bread batch in:</span>
+          <strong id="batchCountdown" class="gold-text" style="font-variant-numeric:tabular-nums">01:45:00</strong>
+        </div>
+        <div class="hero-ctas">
+          <a id="heroWhatsAppLink" href="#" target="_blank" rel="noopener" class="btn-gold">Order on WhatsApp →</a>
+          <a href="#booking-hub" class="btn-outline">Book Custom Cake</a>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-item">✓ 100% Fresh Ingredients</div>
+          <div class="trust-item">✓ Homemade with Love</div>
+          <div class="trust-item">✓ Fast & Reliable Delivery</div>
+          <div class="trust-item">✓ Customer Satisfaction</div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1100&q=80" alt="Rich chocolate drip cake on dark stand" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- C. OUR DELICIOUS TREATS -->
+  <section id="treats" class="block">
+    <div class="container">
+      <h2 class="section-title">Our Delicious <span class="gold-text">Treats</span></h2>
+      <p class="section-sub">Tap any category to filter the bakery catalogue.</p>
+      <div class="treats-grid" id="treatsGrid"></div>
+    </div>
+  </section>
+
+  <!-- D. OUR POPULAR CAKES -->
+  <section id="popular-cakes" class="block">
+    <div class="container">
+      <h2 class="section-title">Our Popular <span class="gold-text">Cakes</span> & Treats</h2>
+      <p class="section-sub">Sample Naira prices below are editable placeholders until final pricing is confirmed.</p>
+      <div class="filter-row" id="categoryChips"></div>
+      <div class="cakes-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- E & F. ABOUT + TESTIMONIALS -->
+  <section id="about" class="block">
+    <div class="container split-grid">
+      <div class="about-card">
+        <div class="about-copy">
+          <h2 style="font-size:1.75rem;color:var(--white)">About <span class="gold-text">Mummy Triplet</span> Bakery</h2>
+          <p style="font-size:.9rem;color:var(--muted)">We are a passionate artisan bakery dedicated to bringing warmth, freshness, and celebration cakes to families and events—from daily loaves to custom tiers.</p>
+          <div>
+            <button class="btn-gold" onclick="openHubTab('faq')">Learn More →</button>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80" alt="Baker preparing fresh artisan desserts" loading="lazy">
+      </div>
+
+      <div id="testimonials" class="review-card">
+        <div>
+          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);margin-bottom:6px">Demo Showcase Reviews</div>
+          <h2 style="font-size:1.55rem;color:var(--white);margin-bottom:14px">What Our Customers Say</h2>
+          <div class="review-top">
+            <img id="reviewAvatar" src="" alt="Reviewer portrait" loading="lazy">
+            <div>
+              <div id="reviewName" style="font-weight:700;color:var(--white)"></div>
+              <div class="gold-text" style="font-size:.9rem">★★★★★</div>
+            </div>
+          </div>
+          <p id="reviewQuote" style="margin-top:12px;color:var(--cream);font-style:italic"></p>
+        </div>
+        <div class="review-controls">
+          <button class="btn-outline" style="padding:7px 14px" onclick="prevReview()">← Prev</button>
+          <span id="reviewDots" style="font-size:.78rem;color:var(--muted)">1 / 3</span>
+          <button class="btn-outline" style="padding:7px 14px" onclick="nextReview()">Next →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 & 5. CUSTOM CAKE BOOKING + CUSTOMER EXPERIENCE HUB -->
+  <section id="booking-hub" class="block">
+    <div class="container">
+      <h2 class="section-title">Custom Cake Booking & <span class="gold-text">Customer Hub</span></h2>
+      <p class="section-sub">Book a bespoke cake, review delivery rules, or check account & order requirements.</p>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="chip active" data-tab="cakeFormTab" onclick="openHubTab('cakeFormTab', this)">Custom Cake Booking</button>
+        <button class="chip" data-tab="deliveryTab" onclick="openHubTab('deliveryTab', this)">Delivery Info</button>
+        <button class="chip" data-tab="faqTab" onclick="openHubTab('faqTab', this)">FAQ</button>
+        <button class="chip" data-tab="accountTab" onclick="openHubTab('accountTab', this)">Account & Orders</button>
+        <button class="chip" data-tab="contactTab" onclick="openHubTab('contactTab', this)">Contact & Review</button>
+      </div>
+
+      <div class="panel" id="cakeFormTab">
+        <form id="cakeBookingForm" onsubmit="submitCakeBooking(event)" class="form-grid two">
+          <div class="field"><label>Your Name *</label><input id="cbName" required placeholder="e.g. Amina Musa"></div>
+          <div class="field"><label>Phone / WhatsApp *</label><input id="cbPhone" required placeholder="07072521896"></div>
+          <div class="field"><label>Cake Type</label>
+            <select id="cbType">
+              <option>Birthday Cake</option><option>Wedding Cake</option><option>Anniversary Cake</option><option>Cupcake Tower</option>
+            </select>
+          </div>
+          <div class="field"><label>Cake Size</label>
+            <select id="cbSize">
+              <option>6-inch (Sample ₦18,000)</option><option>8-inch (Sample ₦28,000)</option><option>10-inch (Sample ₦42,000)</option><option>2-Tier (Custom Quote)</option>
+            </select>
+          </div>
+          <div class="field"><label>Flavour</label>
+            <select id="cbFlavour"><option>Chocolate Drip</option><option>Vanilla Delight</option><option>Red Velvet</option><option>Fruit Cake</option></select>
+          </div>
+          <div class="field"><label>Preferred Colour Theme</label><input id="cbColor" placeholder="Gold, Ivory & Cocoa"></div>
+          <div class="field"><label>Event Date *</label><input type="date" id="cbDate" required></div>
+          <div class="field"><label>Inspiration Photo (Optional)</label><input type="file" id="cbPhoto" accept="image/*" onchange="previewCakePhoto(event)"></div>
+          <div class="field" style="grid-column:1/-1"><label>Special Instructions</label><textarea id="cbNotes" rows="2" placeholder="Inscription, dietary notes, delivery landmark..."></textarea></div>
+          <div id="cbPhotoPreviewWrap" style="grid-column:1/-1;display:none"><img id="cbPhotoPreview" alt="Cake inspiration preview" style="max-height:160px;border-radius:12px;border:1px solid var(--border)"></div>
+          <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px">
+            <button type="submit" class="btn-gold">Confirm Booking & Send to WhatsApp</button>
+          </div>
+        </form>
+        <div id="cakeBookingResult" class="notice" style="display:none;margin-top:14px"></div>
+      </div>
+
+      <div class="panel" id="deliveryTab" style="display:none">
+        <h3 class="gold-text" style="margin-bottom:8px">Pickup & Delivery Zones</h3>
+        <p style="font-size:.9rem;color:var(--muted)">Same-day bread & pastry orders cut off at 4:00 PM. Custom cakes require advance notice and deposit confirmation. Placeholder delivery fees apply in cart until finalized.</p>
+      </div>
+
+      <div class="panel" id="faqTab" style="display:none">
+        <h3 class="gold-text" style="margin-bottom:10px">Frequently Asked Questions</h3>
+        <p style="font-size:.88rem;margin-bottom:8px"><strong>How far ahead should I book a wedding cake?</strong> At least 2–3 weeks where possible.</p>
+        <p style="font-size:.88rem"><strong>Are prices final?</strong> Sample Naira prices on this frontend build are placeholders until confirmed with the bakery.</p>
+      </div>
+
+      <div class="panel" id="accountTab" style="display:none">
+        <div class="notice" style="margin-bottom:12px">
+          Customer registration, login, persistent order history, and live order tracking require a connected backend database (e.g., Firebase/Supabase). No fake accounts are created here.
+        </div>
+        <p style="font-size:.88rem;color:var(--muted)">Saved favourites on this device: <strong id="favCountText">0</strong> items.</p>
+      </div>
+
+      <div class="panel" id="contactTab" style="display:none">
+        <form onsubmit="submitContactNote(event)" class="form-grid two">
+          <div class="field"><label>Name</label><input required placeholder="Your name"></div>
+          <div class="field"><label>Email or Phone</label><input required placeholder="you@example.com"></div>
+          <div class="field" style="grid-column:1/-1"><label>Message or Feedback</label><textarea rows="3" required placeholder="Ask about bulk trays or share feedback..."></textarea></div>
+          <div style="grid-column:1/-1"><button class="btn-gold" type="submit">Send Message</button></div>
+        </form>
+        <div id="contactAck" class="notice" style="display:none;margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- G. NEWSLETTER & SOCIAL MEDIA -->
+  <section class="block" style="padding:34px 0">
+    <div class="container">
+      <div class="newsletter">
+        <div>
+          <h3 class="font-serif" style="color:var(--white);font-size:1.3rem">Stay Updated</h3>
+          <p style="font-size:.84rem;color:var(--muted)">Get fresh batch alerts and seasonal cake drops.</p>
+        </div>
+        <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+          <input id="newsletterEmail" type="email" required placeholder="Enter your email address">
+          <button class="btn-gold" type="submit">Subscribe</button>
+        </form>
+        <div class="socials" aria-label="Social Media">
+          <a href="https://wa.me/2347072521896" target="_blank" rel="noopener" title="WhatsApp">WA</a>
+          <a href="#footer" title="Facebook">f</a>
+          <a href="#footer" title="Instagram">IG</a>
+          <a href="#footer" title="TikTok">TT</a>
+          <a href="#footer" title="YouTube">YT</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. FOOTER -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-name" style="font-size:1.2rem">Mummy Triplet <span class="gold-text">Artisan Bakery</span></div>
+          <p style="font-size:.84rem;color:var(--muted);margin-top:8px">Sweetness in every bite — fresh bread, snacks, and celebration cakes.</p>
+        </div>
+        <div>
+          <div style="font-weight:700;color:var(--gold);margin-bottom:8px">Quick Links</div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:.86rem">
+            <a href="#home">Home</a><a href="#popular-cakes">Our Cakes</a><a href="#about">About</a><a href="#booking-hub">Custom Cakes</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-weight:700;color:var(--gold);margin-bottom:8px">Contact Us</div>
+          <p style="font-size:.85rem;color:var(--muted)">WhatsApp: <strong>07072521896</strong></p>
+          <p style="font-size:.85rem;color:var(--muted)">Location: Idah, Kogi State (Editable)</p>
+          <p style="font-size:.85rem;color:var(--muted)">Email: placeholder@mummytriplet.example</p>
+        </div>
+        <div>
+          <div style="font-weight:700;color:var(--gold);margin-bottom:8px">Portals</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn-outline" style="padding:7px 12px;font-size:.8rem" onclick="openModal('staffModal')">Staff Tracker</button>
+            <button class="btn-outline" style="padding:7px 12px;font-size:.8rem" onclick="openModal('adminModal')">Admin Portal</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Mummy Triplet Artisan Bakery. All Rights Reserved.</span>
+        <span>Placeholder pricing & demo records until backend is connected.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE BAR -->
+  <div class="sticky-mobile">
+    <a id="mobileWhatsAppLink" href="#" target="_blank" rel="noopener" class="btn-gold" style="padding:10px;font-size:.86rem">WhatsApp Order</a>
+    <button class="btn-outline" style="padding:10px;font-size:.86rem" onclick="openModal('cartModal')">Cart (<span id="mobileCartCount">0</span>)</button>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="productModal" onclick="backdropClose(event,'productModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="pmTitle" class="font-serif" style="color:var(--white)"></h3>
+        <button class="close-btn" onclick="closeModal('productModal')">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;align-items:center">
+        <img id="pmImg" alt="" style="border-radius:16px;height:240px;width:100%;object-fit:cover">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div id="pmPrice" class="product-price" style="font-size:1.3rem"></div>
+          <div id="pmStatus" style="font-size:.8rem;color:#4ade80"></div>
+          <p id="pmDesc" style="font-size:.9rem;color:var(--muted)"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button id="pmAddBtn" class="btn-gold">Add to Cart</button>
+            <button id="pmFavBtn" class="btn-outline">Save Favourite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART & WHATSAPP CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="cartModal" onclick="backdropClose(event,'cartModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="font-serif" style="color:var(--white)">Your Shopping Cart</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div id="cartItemsList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px"></div>
+      <div class="form-grid two" style="margin-bottom:14px">
+        <div class="field"><label>Customer Name *</label><input id="coName" placeholder="Your full name"></div>
+        <div class="field"><label>Fulfilment</label>
+          <select id="coMode" onchange="renderCart()">
+            <option value="Delivery">Delivery (Placeholder Fee ₦1,500)</option>
+            <option value="Pickup">Bakery Pickup (₦0)</option>
+          </select>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px;font-size:.9rem">
+        <div style="display:flex;justify-content:space-between"><span>Subtotal</span><strong id="coSubtotal">₦0</strong></div>
+        <div style="display:flex;justify-content:space-between"><span>Delivery Fee</span><strong id="coDelivery">₦0</strong></div>
+        <div style="display:flex;justify-content:space-between;color:var(--gold-light);font-size:1.05rem;margin-top:6px"><span>Total</span><strong id="coTotal">₦0</strong></div>
+      </div>
+      <button class="btn-gold" style="width:100%" onclick="checkoutCartWhatsApp()">Checkout via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- STAFF TRACKER MODAL -->
+  <div class="modal-backdrop" id="staffModal" onclick="backdropClose(event,'staffModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="font-serif" style="color:var(--white)">Staff Tracker (Demo / Device-Local)</h3>
+        <button class="close-btn" onclick="closeModal('staffModal')">✕</button>
+      </div>
+      <div class="notice" style="margin-bottom:14px">
+        Frontend-only preview: attendance, check-in/out, and task updates stay in this browser until you connect an authenticated backend database.
+      </div>
+      <table>
+        <thead><tr><th>Staff</th><th>Role</th><th>Status</th><th>Task</th><th>Action</th></tr></thead>
+        <tbody id="staffTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ADMIN DASHBOARD MODAL -->
+  <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event,'adminModal')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="font-serif" style="color:var(--white)">Admin Dashboard Preview</h3>
+        <button class="close-btn" onclick="closeModal('adminModal')">✕</button>
+      </div>
+      <div class="notice" style="margin-bottom:14px">
+        Protected production admin records (orders, stock edits, customers, staff roles, sales reports) require server auth + database persistence. Below is a non-persistent sample view.
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px">
+        <div class="trust-item">Total Orders (Sample): <strong>18</strong></div>
+        <div class="trust-item">Pending: <strong>4</strong></div>
+        <div class="trust-item">Completed: <strong>14</strong></div>
+        <div class="trust-item">Revenue (Sample): <strong>₦412,000</strong></div>
+      </div>
+      <p style="font-size:.84rem;color:var(--muted)">Catalogue items active in frontend: <strong id="adminProdCount">0</strong>. Use the product form below to preview temporary edits in memory.</p>
+      <div class="form-grid two" style="margin-top:12px">
+        <div class="field"><label>New Sample Item Name</label><input id="admName" placeholder="e.g. Coconut Loaf"></div>
+        <div class="field"><label>Placeholder Price (₦)</label><input id="admPrice" type="number" placeholder="2000"></div>
+        <div style="grid-column:1/-1"><button class="btn-gold" onclick="addTempProduct()">Preview Add Product</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WHATSAPP_NUMBER = '2347072521896';
+
+    const TREATS = [
+      { cat: 'Bread', label: 'Bread', sub: '(Soft & Fresh)', img: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=600&q=80' },
+      { cat: 'Pastries', label: 'Meat Pies', sub: '(Flaky & Tasty)', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=600&q=80' },
+      { cat: 'Snacks', label: 'Chin-Chin', sub: '(Crunchy Goodness)', img: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=600&q=80' },
+      { cat: 'Birthday', label: 'Birthday Cakes', sub: '(Custom Design)', img: 'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=600&q=80' },
+      { cat: 'Wedding', label: 'Wedding Cakes', sub: '(Elegant & Classy)', img: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?auto=format&fit=crop&w=600&q=80' },
+      { cat: 'Cupcakes', label: 'More Treats', sub: '(Cupcakes & More)', img: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=600&q=80' }
+    ];
+
+    let PRODUCTS = [
+      { id: 1, name: 'Chocolate Drip Cake', cat: 'Chocolate', price: 25000, status: 'In Stock (Sample)', desc: 'Rich cocoa sponge finished with glossy ganache drip.', img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80' },
+      { id: 2, name: 'Vanilla Delight Cake', cat: 'Vanilla', price: 24000, status: 'In Stock (Sample)', desc: 'Light vanilla layers with silky buttercream frosting.', img: 'https://images.unsplash.com/photo-1464349046820-1c25a9e11e1d?auto=format&fit=crop&w=700&q=80' },
+      { id: 3, name: 'Red Velvet Cake', cat: 'Red Velvet', price: 27000, status: 'Made to Order (Sample)', desc: 'Velvety crimson crumb paired with cream cheese finish.', img: 'https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=700&q=80' },
+      { id: 4, name: 'Fruit Cake', cat: 'Fruit', price: 26000, status: 'In Stock (Sample)', desc: 'Spiced celebration cake loaded with dried & glazed fruits.', img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80' },
+      { id: 5, name: 'Custom Cake', cat: 'Birthday', price: 30000, status: 'Custom Quote (Sample)', desc: 'Tailored flavours, colours, and inscriptions for events.', img: 'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=700&q=80' },
+      { id: 6, name: 'Butter Loaf Bread', cat: 'Bread', price: 1500, status: 'Fresh Batch (Sample)', desc: 'Soft morning loaf baked for sandwiches and tea.', img: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?auto=format&fit=crop&w=700&q=80' },
+      { id: 7, name: 'Beef Meat Pie (Box)', cat: 'Pastries', price: 4800, status: 'Fresh Batch (Sample)', desc: 'Golden flaky crust filled with seasoned minced beef.', img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=700&q=80' },
+      { id: 8, name: 'Crunchy Chin-Chin Jar', cat: 'Snacks', price: 3500, status: 'In Stock (Sample)', desc: 'Crisp, lightly spiced snack bites for home or travel.', img: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=700&q=80' }
+    ];
+
+    const REVIEWS = [
+      { name: 'Demo Review — Chinedu A.', quote: '“Sample showcase review: clean presentation and easy WhatsApp ordering flow.”', avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=200&q=80' },
+      { name: 'Demo Review — Halima B.', quote: '“Sample showcase review: love the warm gold-and-cocoa bakery identity.”', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80' },
+      { name: 'Demo Review — Tunde K.', quote: '“Sample showcase review: custom cake form makes sharing event details fast.”', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' }
+    ];
+
+    let staffDemo = [
+      { name: 'Baker Musa', role: 'Oven Lead', status: 'Checked In', task: 'Morning bread batch', done: false },
+      { name: 'Zainab O.', role: 'Cake Decorator', status: 'Checked In', task: 'Buttercream prep', done: true },
+      { name: 'Samuel E.', role: 'Dispatch', status: 'Off Duty', task: 'Route check', done: false }
+    ];
+
+    let activeCategory = 'All';
+    let reviewIdx = 0;
+    let cart = JSON.parse(localStorage.getItem('mt_cart_v2') || '[]');
+    let favs = JSON.parse(localStorage.getItem('mt_favs_v2') || '[]');
+
+    const fmt = n => '₦' + Number(n || 0).toLocaleString();
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function waUrl(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function toggleDropdown(e) {
+      e.stopPropagation();
+      document.getElementById('cakesDropdown').classList.toggle('open');
+    }
+    document.addEventListener('click', () => document.getElementById('cakesDropdown').classList.remove('open'));
+
+    function toggleSearch() {
+      const bar = document.getElementById('searchBar');
+      bar.classList.toggle('open');
+      if (bar.classList.contains('open')) document.getElementById('searchInput').focus();
+    }
+
+    function toggleMobileMenu(open) {
+      document.getElementById('mobileDrawer').classList.toggle('open', open);
+      document.getElementById('drawerBackdrop').classList.toggle('open', open);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      if (id === 'cartModal') renderCart();
+      if (id === 'staffModal') renderStaff();
+      if (id === 'adminModal') document.getElementById('adminProdCount').textContent = PRODUCTS.length;
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function backdropClose(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function renderTreats() {
+      document.getElementById('treatsGrid').innerHTML = TREATS.map(t => `
+        <div class="treat-card" onclick="filterCatalog('${t.cat}'); document.getElementById('popular-cakes').scrollIntoView({behavior:'smooth'})">
+          <img src="${t.img}" alt="${t.label}" loading="lazy">
+          <div class="treat-body"><h3>${t.label}</h3><p>${t.sub}</p></div>
+        </div>
+      `).join('');
+    }
+
+    function renderChips() {
+      const cats = ['All', 'Chocolate', 'Vanilla', 'Red Velvet', 'Fruit', 'Birthday', 'Wedding', 'Bread', 'Pastries', 'Snacks', 'Cupcakes'];
+      document.getElementById('categoryChips').innerHTML = cats.map(c => `
+        <button class="chip ${activeCategory === c ? 'active' : ''}" onclick="filterCatalog('${c}')">${c}</button>
+      `).join('');
+    }
+
+    function filterCatalog(cat) {
+      activeCategory = cat;
+      renderChips();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const list = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === 'All' || p.cat.toLowerCase() === activeCategory.toLowerCase();
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById('productsGrid').innerHTML = list.map(p => `
+        <article class="product-card">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onclick="openProductDetail(${p.id})">
+          <div class="product-body">
+            <h3 class="product-title" onclick="openProductDetail(${p.id})">${p.name}</h3>
+            <div class="product-price">${fmt(p.price)}${p.id === 5 ? '+' : ''}</div>
+            <div class="placeholder-tag">Placeholder price • ${p.status}</div>
+            <p class="product-desc">${p.desc}</p>
+            <div class="card-actions">
+              <button class="btn-gold" onclick="addToCart(${p.id}); openModal('cartModal')">Order Now</button>
+              <button class="btn-outline" onclick="addToCart(${p.id})">Add to Cart</button>
+            </div>
+          </div>
+        </article>
+      `).join('') || '<p style="grid-column:1/-1;text-align:center;color:var(--muted)">No matching items found.</p>';
+    }
+
+    function openProductDetail(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('pmTitle').textContent = p.name;
+      document.getElementById('pmImg').src = p.img;
+      document.getElementById('pmImg').alt = p.name;
+      document.getElementById('pmPrice').textContent = fmt(p.price) + ' (Placeholder)';
+      document.getElementById('pmStatus').textContent = p.status;
+      document.getElementById('pmDesc').textContent = p.desc;
+      document.getElementById('pmAddBtn').onclick = () => { addToCart(p.id); closeModal('productModal'); openModal('cartModal'); };
+      document.getElementById('pmFavBtn').onclick = () => toggleFav(p.id);
+      openModal('productModal');
+    }
+
+    function addToCart(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+      saveCart();
+      showToast(`Added ${p.name}`);
+    }
+
+    function updateQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('mt_cart_v2', JSON.stringify(cart));
+      const count = cart.reduce((s, x) => s + x.qty, 0);
+      document.getElementById('navCartCount').textContent = count;
+      document.getElementById('mobileCartCount').textContent = count;
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById('cartItemsList');
+      if (!cart.length) {
+        wrap.innerHTML = '<p style="color:var(--muted);text-align:center;padding:18px">Your cart is empty.</p>';
+      } else {
+        wrap.innerHTML = cart.map(item => `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px">
+            <div>
+              <div style="font-weight:700">${item.name}</div>
+              <div style="font-size:.8rem;color:var(--gold-light)">${fmt(item.price)} each</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="close-btn" onclick="updateQty(${item.id},-1)">-</button>
+              <strong>${item.qty}</strong>
+              <button class="close-btn" onclick="updateQty(${item.id},1)">+</button>
+              <button class="close-btn" onclick="removeFromCart(${item.id})">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const mode = document.getElementById('coMode').value;
+      const fee = cart.length && mode === 'Delivery' ? 1500 : 0;
+      document.getElementById('coSubtotal').textContent = fmt(sub);
+      document.getElementById('coDelivery').textContent = fmt(fee);
+      document.getElementById('coTotal').textContent = fmt(sub + fee);
+    }
+
+    function checkoutCartWhatsApp() {
+      if (!cart.length) return showToast('Add items to cart first');
+      const name = (document.getElementById('coName').value || '').trim() || 'Guest Customer';
+      const mode = document.getElementById('coMode').value;
+      const sub = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      const fee = mode === 'Delivery' ? 1500 : 0;
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} — ${fmt(i.price * i.qty)}`).join('\n');
+      const msg = `Hello Mummy Triplet Artisan Bakery!\nName: ${name}\nPreference: ${mode}\nItems (sample prices):\n${lines}\nSubtotal: ${fmt(sub)}\nDelivery: ${fmt(fee)}\nTotal: ${fmt(sub + fee)}`;
+      window.open(waUrl(msg), '_blank', 'noopener');
+    }
+
+    function toggleFav(id) {
+      if (favs.includes(id)) favs = favs.filter(x => x !== id);
+      else favs.push(id);
+      localStorage.setItem('mt_favs_v2', JSON.stringify(favs));
+      document.getElementById('favCountText').textContent = favs.length;
+      showToast('Favourites updated');
+    }
+
+    function renderReview() {
+      const r = REVIEWS[reviewIdx];
+      document.getElementById('reviewAvatar').src = r.avatar;
+      document.getElementById('reviewName').textContent = r.name;
+      document.getElementById('reviewQuote').textContent = r.quote;
+      document.getElementById('reviewDots').textContent = `${reviewIdx + 1} / ${REVIEWS.length}`;
+    }
+    function prevReview() { reviewIdx = (reviewIdx - 1 + REVIEWS.length) % REVIEWS.length; renderReview(); }
+    function nextReview() { reviewIdx = (reviewIdx + 1) % REVIEWS.length; renderReview(); }
+
+    function openHubTab(tabId, btn) {
+      const map = { faq: 'faqTab' };
+      const target = map[tabId] || tabId;
+      document.querySelectorAll('.panel').forEach(p => p.style.display = 'none');
+      document.getElementById(target).style.display = 'block';
+      document.querySelectorAll('.tabs-bar .chip').forEach(c => c.classList.toggle('active', c.dataset.tab === target));
+      document.getElementById('booking-hub').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function previewCakePhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('cbPhotoPreview').src = reader.result;
+        document.getElementById('cbPhotoPreviewWrap').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function submitCakeBooking(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('cbName').value.trim(),
+        phone: document.getElementById('cbPhone').value.trim(),
+        type: document.getElementById('cbType').value,
+        size: document.getElementById('cbSize').value,
+        flavour: document.getElementById('cbFlavour').value,
+        color: document.getElementById('cbColor').value.trim() || 'Not specified',
+        date: document.getElementById('cbDate').value,
+        notes: document.getElementById('cbNotes').value.trim() || 'None'
+      };
+      const res = document.getElementById('cakeBookingResult');
+      res.style.display = 'block';
+      res.textContent = `Booking summary prepared for ${data.name} (${data.date}). Note: Uploaded inspiration photos must be attached manually in WhatsApp.`;
+      const msg = `Custom Cake Booking:\nName: ${data.name}\nPhone: ${data.phone}\nType: ${data.type}\nSize: ${data.size}\nFlavour: ${data.flavour}\nColour: ${data.color}\nDate: ${data.date}\nNotes: ${data.notes}`;
+      window.open(waUrl(msg), '_blank', 'noopener');
+    }
+
+    function submitContactNote(e) {
+      e.preventDefault();
+      const el = document.getElementById('contactAck');
+      el.style.display = 'block';
+      el.textContent = 'Note captured in-session. Connect a backend form endpoint to store messages permanently.';
+    }
+
+    function subscribeNewsletter(e) {
+      e.preventDefault();
+      showToast('Subscribed (session preview)');
+      e.target.reset();
+    }
+
+    function renderStaff() {
+      document.getElementById('staffTableBody').innerHTML = staffDemo.map((s, i) => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.role}</td>
+          <td>${s.status}</td>
+          <td>${s.task} ${s.done ? '✓' : ''}</td>
+          <td><button class="close-btn" onclick="toggleStaff(${i})">Toggle Check-in</button></td>
+        </tr>
+      `).join('');
+    }
+    function toggleStaff(i) {
+      staffDemo[i].status = staffDemo[i].status === 'Checked In' ? 'Checked Out' : 'Checked In';
+      staffDemo[i].done = !staffDemo[i].done;
+      renderStaff();
+    }
+
+    function addTempProduct() {
+      const name = document.getElementById('admName').value.trim();
+      const price = Number(document.getElementById('admPrice').value);
+      if (!name || !price) return showToast('Enter name and price');
+      PRODUCTS.unshift({
+        id: Date.now(), name, cat: 'Bread', price, status: 'Session Preview',
+        desc: 'Temporary item added in browser memory.',
+        img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80'
+      });
+      renderProducts();
+      document.getElementById('adminProdCount').textContent = PRODUCTS.length;
+      showToast('Added to session preview');
+    }
+
+    let rem = 6300;
+    setInterval(() => {
+      rem = rem > 0 ? rem - 1 : 7200;
+      const h = String(Math.floor(rem / 3600)).padStart(2, '0');
+      const m = String(Math.floor((rem % 3600) / 60)).padStart(2, '0');
+      const s = String(rem % 60).padStart(2, '0');
+      document.getElementById('batchCountdown').textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    const baseWa = waUrl('Hello Mummy Triplet Artisan Bakery! I want to place an order.');
+    document.getElementById('heroWhatsAppLink').href = baseWa;
+    document.getElementById('mobileWhatsAppLink').href = baseWa;
+    document.getElementById('favCountText').textContent = favs.length;
+
+    renderTreats();
+    renderChips();
+    renderProducts();
+    renderReview();
+    saveCart();
+    setInterval(nextReview, 6500);
+  </script>
+</body>
+</html>
